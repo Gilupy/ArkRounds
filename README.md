@@ -8,7 +8,7 @@ An unofficial, fan-made [ROUNDS](https://store.steampowered.com/app/1557740/ROUN
 
 ## Install (Windows)
 
-You don't need to build anything. Download the prebuilt DLL from the [Releases page](https://github.com/<your-username>/ArkRounds/releases) and drop it into the game.
+You don't need to build anything. Download the prebuilt DLL from the [Releases page](https://github.com/Gilupy/ArkRounds/releases) and drop it into the game.
 
 1. In Steam, right-click **ROUNDS** → **Properties** → **Betas**, and select **old build for mods**. The mod won't work on the current build.
 2. Install [r2modman](https://thunderstore.io/package/ebkr/r2modman/), choose **ROUNDS**, and create a profile.
@@ -31,6 +31,8 @@ Everyone in a lobby needs the same mods and versions, or the game will desync or
 </details>
 
 ## Cards
+
+37 operator cards, all with a trade-off except Hellagur. Balance is untested guesswork, so expect to tune it.
 
 | Card | Rarity | Effect |
 |---|---|---|
@@ -59,6 +61,18 @@ Everyone in a lobby needs the same mods and versions, or the game will desync or
 | Ulpianus - Natural Holdfast | Rare | +50% health, +2 HP/s regen, +15% damage, -25% move speed |
 | Skadi the Corrupting Heart - Gnawing Tide | Rare | +30% lifesteal, +25% attack speed, -30% health |
 | Gladiia - Undertow | Uncommon | +25% bullet size, -25% reload time, -15% damage |
+| Schwarz - Black Arrow | Rare | +75% damage, +50% bullet speed, -30% attack speed |
+| Suzuran - Foxfire Haze | Uncommon | +30% slow on hit, -15% damage |
+| Angelina - Anti-Gravity | Uncommon | -50% bullet drop, +25% jump height, -10% damage |
+| Kroos - Double Shot | Uncommon | +1 shot per burst, -30% damage |
+| Thorns - Destreza | Rare | +20% damage, +20% attack speed, +1 HP/s regeneration, -20% movement speed |
+| Siege - Skullbreaker | Uncommon | +80% knockback, +20% damage, +20% reload time |
+| Shining - Creed Field | Common | +2 HP/s regeneration, -25% block cooldown, -20% damage |
+| Projekt Red - Wolf Pounce | Common | +30% movement speed, +20% jump height, -20% health |
+| Mountain - Sweeping Stance | Uncommon | +20% health, +15% lifesteal, -25% bullet speed |
+| Gravel - Shadow Assault | Common | -25% player size, +10% movement speed, -20% damage |
+| Jessica - Spare Magazines | Common | +5 max ammo, -15% reload time, -15% damage |
+| Nian - Tempered Steel | Rare | +100% health, -25% movement speed, -25% attack speed |
 
 ## Requirements
 
@@ -69,7 +83,7 @@ Everyone in a lobby needs the same mods and versions, or the game will desync or
 ## Building (Arch Linux, Steam + Proton)
 
 ```bash
-git clone https://github.com/<your-username>/ArkRounds.git
+git clone https://github.com/Gilupy/ArkRounds.git
 cd ArkRounds
 bash setup_arkrounds.sh
 ```
@@ -92,4 +106,4 @@ WINEDLLOVERRIDES="winhttp=n,b" %command%
 
 ## Installing a prebuilt DLL (Linux)
 
-Put `ArkRounds.dll` from the [Releases page](https://github.com/<your-username>/ArkRounds/releases) in `ROUNDS/BepInEx/plugins/` (or your mod manager profile's `plugins` folder), and set the Proton launch option shown above. Windows users: see [Install (Windows)](#install-windows).
+Put `ArkRounds.dll` from the [Releases page](https://github.com/Gilupy/ArkRounds/releases) in `ROUNDS/BepInEx/plugins/` (or your mod manager profile's `plugins` folder), and set the Proton launch option shown above. Windows users: see [Install (Windows)](#install-windows).

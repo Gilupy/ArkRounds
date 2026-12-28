@@ -16,7 +16,7 @@ namespace ArkRounds
     {
         public const string ModId = "com.gilupy.rounds.arkrounds";
         public const string ModName = "ArkRounds";
-        public const string Version = "1.4.0";
+        public const string Version = "1.5.0";
         public const string ModInitials = "ARK";
 
         private void Awake()
@@ -60,6 +60,20 @@ namespace ArkRounds
             CustomCard.BuildCard<UlpianusNaturalHoldfast>();
             CustomCard.BuildCard<SkadiCorruptingGnawingTide>();
             CustomCard.BuildCard<GladiiaUndertow>();
+
+            // --- Fifth set ---
+            CustomCard.BuildCard<SchwarzBlackArrow>();
+            CustomCard.BuildCard<SuzuranFoxfireHaze>();
+            CustomCard.BuildCard<AngelinaAntiGravity>();
+            CustomCard.BuildCard<KroosDoubleShot>();
+            CustomCard.BuildCard<ThornsDestreza>();
+            CustomCard.BuildCard<SiegeSkullbreaker>();
+            CustomCard.BuildCard<ShiningCreedField>();
+            CustomCard.BuildCard<ProjektRedWolfPounce>();
+            CustomCard.BuildCard<MountainSweepingStance>();
+            CustomCard.BuildCard<GravelShadowAssault>();
+            CustomCard.BuildCard<JessicaSpareMagazines>();
+            CustomCard.BuildCard<NianTemperedSteel>();
         }
     }
 
@@ -1136,6 +1150,357 @@ namespace ArkRounds
             new CardInfoStat { positive = true,  stat = "Bullet Size", amount = "+25%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
             new CardInfoStat { positive = true,  stat = "Reload Time", amount = "-25%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
             new CardInfoStat { positive = false, stat = "Damage",      amount = "-15%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+        };
+    }
+
+    // ==================================================================
+    //  FIFTH SET
+    // ==================================================================
+
+    // ------------------------------------------------------------------
+    //  26. SCHWARZ - BLACK ARROW  (Rare)
+    //  +75% damage, +50% bullet speed, -30% attack speed
+    // ------------------------------------------------------------------
+    public class SchwarzBlackArrow : ArknightsCard
+    {
+        public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats,
+                                       CharacterStatModifiers statModifiers, Block block)
+        {
+            gun.damage = 1.75f;                     // +75% damage
+            gun.projectileSpeed = 1.5f;             // +50% bullet speed
+            gun.attackSpeed = 1f / 0.7f;            // -30% fire rate (attackSpeed is a delay)
+        }
+
+        protected override string GetTitle() => "Schwarz - Black Arrow";
+        protected override string GetDescription() =>
+            "One arrow, one target. There is no need to rush.";
+        protected override CardInfo.Rarity GetRarity() => CardInfo.Rarity.Rare;
+        protected override CardThemeColor.CardThemeColorType GetTheme() =>
+            CardThemeColor.CardThemeColorType.EvilPurple;
+
+        protected override CardInfoStat[] GetStats() => new[]
+        {
+            new CardInfoStat { positive = true,  stat = "Damage",       amount = "+75%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = true,  stat = "Bullet Speed", amount = "+50%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = false, stat = "Attack Speed", amount = "-30%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+        };
+    }
+
+    // ------------------------------------------------------------------
+    //  27. SUZURAN - FOXFIRE HAZE  (Uncommon)
+    //  +30% slow on hit, -15% damage
+    // ------------------------------------------------------------------
+    public class SuzuranFoxfireHaze : ArknightsCard
+    {
+        public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats,
+                                       CharacterStatModifiers statModifiers, Block block)
+        {
+            gun.slow = 0.3f;                        // bullets slow on hit (additive)
+            gun.damage = 0.85f;                     // -15% damage
+        }
+
+        protected override string GetTitle() => "Suzuran - Foxfire Haze";
+        protected override string GetDescription() =>
+            "A gentle glow that makes every step feel heavier.";
+        protected override CardInfo.Rarity GetRarity() => CardInfo.Rarity.Uncommon;
+        protected override CardThemeColor.CardThemeColorType GetTheme() =>
+            CardThemeColor.CardThemeColorType.MagicPink;
+
+        protected override CardInfoStat[] GetStats() => new[]
+        {
+            new CardInfoStat { positive = true,  stat = "Slow on Hit", amount = "+30%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = false, stat = "Damage",      amount = "-15%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+        };
+    }
+
+    // ------------------------------------------------------------------
+    //  28. ANGELINA - ANTI-GRAVITY  (Uncommon)
+    //  -50% bullet drop, +25% jump height, -10% damage
+    // ------------------------------------------------------------------
+    public class AngelinaAntiGravity : ArknightsCard
+    {
+        public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats,
+                                       CharacterStatModifiers statModifiers, Block block)
+        {
+            gun.gravity = 0.5f;                     // -50% bullet drop
+            statModifiers.jump = 1.25f;             // +25% jump height
+            gun.damage = 0.9f;                      // -10% damage
+        }
+
+        protected override string GetTitle() => "Angelina - Anti-Gravity";
+        protected override string GetDescription() =>
+            "Delivery by air. Everything floats a little longer around her.";
+        protected override CardInfo.Rarity GetRarity() => CardInfo.Rarity.Uncommon;
+        protected override CardThemeColor.CardThemeColorType GetTheme() =>
+            CardThemeColor.CardThemeColorType.ColdBlue;
+
+        protected override CardInfoStat[] GetStats() => new[]
+        {
+            new CardInfoStat { positive = true,  stat = "Bullet Drop", amount = "-50%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = true,  stat = "Jump Height", amount = "+25%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = false, stat = "Damage",      amount = "-10%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+        };
+    }
+
+    // ------------------------------------------------------------------
+    //  29. KROOS - DOUBLE SHOT  (Uncommon)
+    //  +1 shot per burst, -30% damage
+    // ------------------------------------------------------------------
+    public class KroosDoubleShot : ArknightsCard
+    {
+        public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats,
+                                       CharacterStatModifiers statModifiers, Block block)
+        {
+            gun.bursts = 1;                         // +1 shot per burst (additive)
+            gun.timeBetweenBullets = 0.1f;          // delay inside the burst
+            gun.damage = 0.7f;                      // -30% damage
+        }
+
+        protected override string GetTitle() => "Kroos - Double Shot";
+        protected override string GetDescription() =>
+            "Why fire once when your finger is already there?";
+        protected override CardInfo.Rarity GetRarity() => CardInfo.Rarity.Uncommon;
+        protected override CardThemeColor.CardThemeColorType GetTheme() =>
+            CardThemeColor.CardThemeColorType.NatureBrown;
+
+        protected override CardInfoStat[] GetStats() => new[]
+        {
+            new CardInfoStat { positive = true,  stat = "Burst",  amount = "+1", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = false, stat = "Damage", amount = "-30%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+        };
+    }
+
+    // ------------------------------------------------------------------
+    //  30. THORNS - DESTREZA  (Rare)
+    //  +20% damage, +20% attack speed, +1 HP/s regeneration, -20% movement speed
+    // ------------------------------------------------------------------
+    public class ThornsDestreza : ArknightsCard
+    {
+        public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats,
+                                       CharacterStatModifiers statModifiers, Block block)
+        {
+            gun.damage = 1.2f;                      // +20% damage
+            gun.attackSpeed = 1f / 1.2f;            // +20% fire rate
+            statModifiers.regen = 1f;               // passive regeneration (additive)
+            statModifiers.movementSpeed = 0.8f;     // -20% movement speed
+        }
+
+        protected override string GetTitle() => "Thorns - Destreza";
+        protected override string GetDescription() =>
+            "Calculated, patient, and very hard to argue with.";
+        protected override CardInfo.Rarity GetRarity() => CardInfo.Rarity.Rare;
+        protected override CardThemeColor.CardThemeColorType GetTheme() =>
+            CardThemeColor.CardThemeColorType.PoisonGreen;
+
+        protected override CardInfoStat[] GetStats() => new[]
+        {
+            new CardInfoStat { positive = true,  stat = "Damage",         amount = "+20%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = true,  stat = "Attack Speed",   amount = "+20%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = true,  stat = "Regeneration",   amount = "+1 HP/s", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = false, stat = "Movement Speed", amount = "-20%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+        };
+    }
+
+    // ------------------------------------------------------------------
+    //  31. SIEGE - SKULLBREAKER  (Uncommon)
+    //  +80% knockback, +20% damage, +20% reload time
+    // ------------------------------------------------------------------
+    public class SiegeSkullbreaker : ArknightsCard
+    {
+        public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats,
+                                       CharacterStatModifiers statModifiers, Block block)
+        {
+            gun.knockback = 1.8f;                   // +80% knockback
+            gun.damage = 1.2f;                      // +20% damage
+            gun.reloadTime = 1.2f;                  // +20% reload time (longer = worse)
+        }
+
+        protected override string GetTitle() => "Siege - Skullbreaker";
+        protected override string GetDescription() =>
+            "The hammer lands, and the other side of the room hears about it.";
+        protected override CardInfo.Rarity GetRarity() => CardInfo.Rarity.Uncommon;
+        protected override CardThemeColor.CardThemeColorType GetTheme() =>
+            CardThemeColor.CardThemeColorType.FirepowerYellow;
+
+        protected override CardInfoStat[] GetStats() => new[]
+        {
+            new CardInfoStat { positive = true,  stat = "Knockback",   amount = "+80%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = true,  stat = "Damage",      amount = "+20%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = false, stat = "Reload Time", amount = "+20%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+        };
+    }
+
+    // ------------------------------------------------------------------
+    //  32. SHINING - CREED FIELD  (Common)
+    //  +2 HP/s regeneration, -25% block cooldown, -20% damage
+    // ------------------------------------------------------------------
+    public class ShiningCreedField : ArknightsCard
+    {
+        public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats,
+                                       CharacterStatModifiers statModifiers, Block block)
+        {
+            statModifiers.regen = 2f;               // passive regeneration (additive)
+            block.cdMultiplier = 0.75f;             // -25% block cooldown
+            gun.damage = 0.8f;                      // -20% damage
+        }
+
+        protected override string GetTitle() => "Shining - Creed Field";
+        protected override string GetDescription() =>
+            "Her blade stays sheathed. Her light does the work.";
+        protected override CardInfo.Rarity GetRarity() => CardInfo.Rarity.Common;
+        protected override CardThemeColor.CardThemeColorType GetTheme() =>
+            CardThemeColor.CardThemeColorType.TechWhite;
+
+        protected override CardInfoStat[] GetStats() => new[]
+        {
+            new CardInfoStat { positive = true,  stat = "Regeneration",   amount = "+2 HP/s", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = true,  stat = "Block Cooldown", amount = "-25%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = false, stat = "Damage",         amount = "-20%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+        };
+    }
+
+    // ------------------------------------------------------------------
+    //  33. PROJEKT RED - WOLF POUNCE  (Common)
+    //  +30% movement speed, +20% jump height, -20% health
+    // ------------------------------------------------------------------
+    public class ProjektRedWolfPounce : ArknightsCard
+    {
+        public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats,
+                                       CharacterStatModifiers statModifiers, Block block)
+        {
+            statModifiers.movementSpeed = 1.3f;     // +30% movement speed
+            statModifiers.jump = 1.2f;              // +20% jump height
+            statModifiers.health = 0.8f;            // -20% max health
+        }
+
+        protected override string GetTitle() => "Projekt Red - Wolf Pounce";
+        protected override string GetDescription() =>
+            "Red hunts. Red is quick. Red would like to touch your tail.";
+        protected override CardInfo.Rarity GetRarity() => CardInfo.Rarity.Common;
+        protected override CardThemeColor.CardThemeColorType GetTheme() =>
+            CardThemeColor.CardThemeColorType.DestructiveRed;
+
+        protected override CardInfoStat[] GetStats() => new[]
+        {
+            new CardInfoStat { positive = true,  stat = "Movement Speed", amount = "+30%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = true,  stat = "Jump Height",    amount = "+20%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = false, stat = "Health",         amount = "-20%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+        };
+    }
+
+    // ------------------------------------------------------------------
+    //  34. MOUNTAIN - SWEEPING STANCE  (Uncommon)
+    //  +20% health, +15% lifesteal, -25% bullet speed
+    // ------------------------------------------------------------------
+    public class MountainSweepingStance : ArknightsCard
+    {
+        public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats,
+                                       CharacterStatModifiers statModifiers, Block block)
+        {
+            statModifiers.health = 1.2f;            // +20% max health
+            statModifiers.lifeSteal = 0.15f;        // +15% lifesteal (additive)
+            gun.projectileSpeed = 0.75f;            // -25% bullet speed
+        }
+
+        protected override string GetTitle() => "Mountain - Sweeping Stance";
+        protected override string GetDescription() =>
+            "Keeps swinging, keeps standing.";
+        protected override CardInfo.Rarity GetRarity() => CardInfo.Rarity.Uncommon;
+        protected override CardThemeColor.CardThemeColorType GetTheme() =>
+            CardThemeColor.CardThemeColorType.NatureBrown;
+
+        protected override CardInfoStat[] GetStats() => new[]
+        {
+            new CardInfoStat { positive = true,  stat = "Health",       amount = "+20%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = true,  stat = "Lifesteal",    amount = "+15%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = false, stat = "Bullet Speed", amount = "-25%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+        };
+    }
+
+    // ------------------------------------------------------------------
+    //  35. GRAVEL - SHADOW ASSAULT  (Common)
+    //  -25% player size, +10% movement speed, -20% damage
+    // ------------------------------------------------------------------
+    public class GravelShadowAssault : ArknightsCard
+    {
+        public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats,
+                                       CharacterStatModifiers statModifiers, Block block)
+        {
+            statModifiers.sizeMultiplier = 0.75f;   // -25% body size
+            statModifiers.movementSpeed = 1.1f;     // +10% movement speed
+            gun.damage = 0.8f;                      // -20% damage
+        }
+
+        protected override string GetTitle() => "Gravel - Shadow Assault";
+        protected override string GetDescription() =>
+            "Small, slippery, and gone before you take aim.";
+        protected override CardInfo.Rarity GetRarity() => CardInfo.Rarity.Common;
+        protected override CardThemeColor.CardThemeColorType GetTheme() =>
+            CardThemeColor.CardThemeColorType.EvilPurple;
+
+        protected override CardInfoStat[] GetStats() => new[]
+        {
+            new CardInfoStat { positive = true,  stat = "Player Size",    amount = "-25%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = true,  stat = "Movement Speed", amount = "+10%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = false, stat = "Damage",         amount = "-20%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+        };
+    }
+
+    // ------------------------------------------------------------------
+    //  36. JESSICA - SPARE MAGAZINES  (Common)
+    //  +5 max ammo, -15% reload time, -15% damage
+    // ------------------------------------------------------------------
+    public class JessicaSpareMagazines : ArknightsCard
+    {
+        public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats,
+                                       CharacterStatModifiers statModifiers, Block block)
+        {
+            gun.ammo = 5;                           // +5 max ammo (additive)
+            gun.reloadTime = 0.85f;                 // -15% reload time (shorter = better)
+            gun.damage = 0.85f;                     // -15% damage
+        }
+
+        protected override string GetTitle() => "Jessica - Spare Magazines";
+        protected override string GetDescription() =>
+            "Nervous, so she packed extra. Then packed extra again.";
+        protected override CardInfo.Rarity GetRarity() => CardInfo.Rarity.Common;
+        protected override CardThemeColor.CardThemeColorType GetTheme() =>
+            CardThemeColor.CardThemeColorType.ColdBlue;
+
+        protected override CardInfoStat[] GetStats() => new[]
+        {
+            new CardInfoStat { positive = true,  stat = "Max Ammo",    amount = "+5", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = true,  stat = "Reload Time", amount = "-15%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = false, stat = "Damage",      amount = "-15%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+        };
+    }
+
+    // ------------------------------------------------------------------
+    //  37. NIAN - TEMPERED STEEL  (Rare)
+    //  +100% health, -25% movement speed, -25% attack speed
+    // ------------------------------------------------------------------
+    public class NianTemperedSteel : ArknightsCard
+    {
+        public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats,
+                                       CharacterStatModifiers statModifiers, Block block)
+        {
+            statModifiers.health = 2.0f;            // +100% max health
+            statModifiers.movementSpeed = 0.75f;    // -25% movement speed
+            gun.attackSpeed = 1f / 0.75f;           // -25% fire rate
+        }
+
+        protected override string GetTitle() => "Nian - Tempered Steel";
+        protected override string GetDescription() =>
+            "Forged, reforged, and in absolutely no hurry.";
+        protected override CardInfo.Rarity GetRarity() => CardInfo.Rarity.Rare;
+        protected override CardThemeColor.CardThemeColorType GetTheme() =>
+            CardThemeColor.CardThemeColorType.DefensiveBlue;
+
+        protected override CardInfoStat[] GetStats() => new[]
+        {
+            new CardInfoStat { positive = true,  stat = "Health",         amount = "+100%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = false, stat = "Movement Speed", amount = "-25%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
+            new CardInfoStat { positive = false, stat = "Attack Speed",   amount = "-25%", simepleAmount = CardInfoStat.SimpleAmount.notAssigned },
         };
     }
 }
