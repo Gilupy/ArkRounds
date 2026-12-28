@@ -80,6 +80,18 @@ Everyone in a lobby needs the same mods and versions, or the game will desync or
 - [BepInEx](https://thunderstore.io/c/rounds/p/BepInEx/BepInExPack_ROUNDS/)
 - [UnboundLib](https://thunderstore.io/c/rounds/p/willis81808/UnboundLib/)
 
+## Building (Windows)
+
+1. Install the .NET SDK with `winget install Microsoft.DotNet.SDK.8`, then open a new terminal.
+2. Set up the game and UnboundLib as described in [Install (Windows)](#install-windows), and start the game modded once.
+3. In the repo folder, run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build_windows.ps1 -Install
+```
+
+The DLL is written to `dist\ArkRounds.dll` and, with `-Install`, copied into your r2modman profile. Use `-Profile <name>` or `-GameDir <path>` if they aren't found automatically.
+
 ## Building (Arch Linux, Steam + Proton)
 
 ```bash
